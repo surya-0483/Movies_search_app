@@ -167,7 +167,7 @@
     <script>
         async function searchMovie() {
             let movieName = document.getElementById("movieInput");
-            let apiKey = "f7cc0c3e4455142305a210cacbbad9bd";
+            let apiKey = "b1cec74d3350c9b9b032942097e3bc5e";
             let url = `https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${movieName.value}`;
             let data = await fetch(url);
             let finaldata = await data.json();
