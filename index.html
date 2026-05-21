@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies Search App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(to right, #80ceef, #528fa4, #80ceef);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container {
+            width: 950px;
+        }
+
+        .search-box {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 70%;
+            padding: 15px;
+            border: none;
+            outline: none;
+            border-radius: 10px 0 0 10px;
+            font-size: 18px;
+        }
+
+        .search-box button {
+            padding: 15px 25px;
+            border: none;
+            background: #ffd369;
+            color: black;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 0 10px 10px 0;
+            font-weight: bold;
+        }
+
+        .movie-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .poster {
+            width: 40%;
+        }
+
+        .poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .content {
+            width: 60%;
+            padding: 30px;
+        }
+
+        .content h1 {
+            color: #ffd369;
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .info {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .info span {
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        .rating {
+            margin-top: 20px;
+            background: #ffd369;
+            display: inline-block;
+            color: black;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .overview {
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        @media(max-width:768px) {
+            .movie-card {
+                flex-direction: column;
+            }
+
+            .poster,.content {
+                width: 100%;
+            }
+
+            .search-box {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .search-box input,
+            .search-box button {
+                width: 100%;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="movieInput" placeholder="Enter Movie Name">
+            <button onclick="searchMovie()">Search</button>
+        </div>
+        <div class="movie-card">
+            <div class="poster">
+                <img id="poster" src="" alt="">
+            </div>
+            <div class="content">
+                <h1 id="title">Movie Title</h1>
+                <div class="info">
+                    <span>Language:</span>
+                    <p id="lang"></p>
+                </div>
+                <div class="info">
+                    <span>Release Date:</span>
+                    <p id="date"></p>
+                </div>
+                <div class="rating">
+                    ⭐ <span id="rating"></span>
+                </div>
+                <div class="overview">
+                    <span style="color:#00e5ff;font-weight:bold;">
+                        Overview:
+                    </span>
+                    <p id="overview"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function searchMovie() {
+            let movieName = document.getElementById("movieInput");
+            let apiKey = "f7cc0c3e4455142305a210cacbbad9bd";
+            let url = `https://api.themoviedb.org/3/search/movie?api_key=${apiKey}&query=${movieName.value}`;
+            let data = await fetch(url);
+            let finaldata = await data.json();
+            console.log(data);
+            let movie = finaldata.results[0];
+            if (!movie) {
+                alert("Movie not found");
+                return;
+            }
+            document.getElementById("title").innerText = movie.title;
+            document.getElementById("lang").innerText = movie.original_language.toUpperCase();
+            document.getElementById("date").innerText = movie.release_date;
+            document.getElementById("rating").innerText = movie.vote_average;
+            document.getElementById("overview").innerText = movie.overview;
+            document.getElementById("poster").src = `https://image.tmdb.org/t/p/w500${movie.poster_path}`;
+        }
+    </script>
+</body>
+
+</html>
